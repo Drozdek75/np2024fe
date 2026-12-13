@@ -33,8 +33,8 @@ class MenuPrincipalBloc extends Bloc<MenuPrincipalEvent, MenuPrincipalState> {
     });
   }
 
-  void setMenuOption(double dx, double dy, int menu_sel) {
-     _param.sink.add({'dx': dx, 'dy': dy, 'menu_sel': menu_sel});
+  void setMenuOption(double dx, double dy, int menuSel) {
+     _param.sink.add({'dx': dx, 'dy': dy, 'menu_sel': menuSel});
   }
 
   Map<String, dynamic> getMenuOption() {

@@ -1,6 +1,4 @@
-import 'dart:convert';
 
-import 'package:dio/dio.dart';
 import 'package:np2026fe/models/ingredients/Ingredient.dart';
 import 'package:np2026fe/repositories/CrudRepository.dart';
 import 'package:np2026fe/services/IngredientService.dart';

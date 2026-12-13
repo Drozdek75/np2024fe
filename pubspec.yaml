@@ -51,8 +51,10 @@ dependencies:
   currency_textfield: ^5.0.0+1
   dropdown_flutter: ^1.0.3
   provider: ^6.1.5+1
+  bloc: ^9.2.1
  
   
+
 
 
  

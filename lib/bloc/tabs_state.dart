@@ -2,14 +2,12 @@ part of 'tabs_bloc.dart';
 
 @immutable
 sealed class TabsState extends Equatable {
-
-  List<TabsModel> tabs=[];
+  List<TabsModel> tabs = [];
 }
 
 final class TabsInitial extends TabsState {
-
   @override
-  List<TabsModel> tabs=[];
+  List<TabsModel> tabs = [];
 
   @override
   // TODO: implement props
@@ -17,45 +15,34 @@ final class TabsInitial extends TabsState {
 }
 
 class TabsLoaded extends TabsState {
+  int key;
 
-   int key;
+  TabsLoaded({required this.key});
 
-   TabsLoaded({required this.key});
-   
-     @override
-     // TODO: implement props
-     List<Object?> get props => [key];
-
-   
+  @override
+  // TODO: implement props
+  List<Object?> get props => [key];
 }
 
 class TabAdded extends TabsState {
-  int key;
-  @override
-  List<TabsModel> tabs;
-  Widget content;
-  TabAdded({required this.key, required this.tabs, required this.content});
+  String tab;
 
-  
+  TabAdded({required this.tab});
+
   @override
   // TODO: implement props
-  List<Object?> get props => [key];
-
+  List<Object?> get props => [tab];
 }
 
-
 class TabChange extends TabsState {
-
-    int key;
-    Widget content;
-    @override
+  int key;
+  Widget content;
+  @override
   List<TabsModel> tabs;
 
-    TabChange({required this.content, required this.key, required this.tabs});
-  
+  TabChange({required this.content, required this.key, required this.tabs});
 
   @override
   // TODO: implement props
   List<Object?> get props => [key];
-
 }

@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
@@ -28,6 +26,7 @@ class IngredientTypeBloc
       // TODO: implement event handler
     });
 
+    //aggiunta nuova tipologia ingrediente
     on<IngredientTypeAddNew>((event, emit) async {
       print('inside a add new type');
       await typeRepo.addNewType(event.ing);
@@ -37,6 +36,8 @@ class IngredientTypeBloc
           ingredients: await typeRepo.getAllIngredientType(),
         ),
       );
+       List<IngredientType> data = await typeRepo.getAllIngredientType();
+       emit(IngredientTypeLoadState(key: DateTime.now().millisecondsSinceEpoch, data: data));
     });
 
     on<IngredientTypeLoad>((event, emit) async {
@@ -58,7 +59,6 @@ class IngredientTypeBloc
       updateNote(event.note);
     });
 
-
     on<IngredientTypeDelete>((event, emit) async {
       await typeRepo.removeIngredientType(event.id);
       List<IngredientType> data = await typeRepo.getAllIngredientType();
@@ -68,19 +68,17 @@ class IngredientTypeBloc
           data: data,
         ),
       );
-    },);
-
-
+    });
   }
 
   void setDirtyFields(String field, bool value) {
-     dirtyFields[field] = value;
-     print('dirty fields set: $getDirtyFields');
+    dirtyFields[field] = value;
+    print('dirty fields set: $getDirtyFields');
   }
 
- bool isFormValid() {
-     return (_form_val.value && !getDirtyFields.containsValue(true));
- }
+  bool isFormValid() {
+    return (_form_val.value && !getDirtyFields.containsValue(true));
+  }
 
   Map<String, bool> get getDirtyFields => dirtyFields;
 
@@ -90,16 +88,13 @@ class IngredientTypeBloc
     _form_val.sink.add(false);
   }
 
-
-  void updateNote(String value) {      
-      _note_bs.add(value);
-      if(_nome_bs.value.isNotEmpty) {
+  void updateNote(String value) {
+    _note_bs.add(value);
+    if (_nome_bs.value.isNotEmpty) {
       _form_val.sink.add(true);
-      }
-      else {
-       _form_val.sink.add(false);
-
-      }
+    } else {
+      _form_val.sink.add(false);
+    }
   }
 
   void updateName(String value) {
@@ -112,16 +107,14 @@ class IngredientTypeBloc
     }
   }
 
-
-   Future<List<IngredientType>> getTypeByName(String name) async{
-        List<IngredientType> ret = [];
-        List<IngredientType> data = await typeRepo.getAllIngredientType(); 
-        data.forEach((element) {
-           if(element.name == name) {
-            ret.add(element);
-           }
-        },);        
-        return ret;
-   }
-
+  Future<List<IngredientType>> getTypeByName(String name) async {
+    List<IngredientType> ret = [];
+    List<IngredientType> data = await typeRepo.getAllIngredientType();
+    for (var element in data) {
+      if (element.name == name) {
+        ret.add(element);
+      }
+    }
+    return ret;
+  }
 }

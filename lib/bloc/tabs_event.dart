@@ -4,12 +4,9 @@ part of 'tabs_bloc.dart';
 sealed class TabsEvent {}
 
 class addTab extends TabsEvent {
-   TabsModel tab;
+  String tab;
 
-   addTab({required this.tab});
-
-  
-
+  addTab({required this.tab});
 }
 
 class removeTab extends TabsEvent {
@@ -17,13 +14,9 @@ class removeTab extends TabsEvent {
   removeTab({required this.id});
 }
 
-class listTabs extends TabsEvent {
-  
-}
-
+class listTabs extends TabsEvent {}
 
 class TabChangeEvent extends TabsEvent {
-  
   Widget content;
   int key;
 
@@ -31,7 +24,6 @@ class TabChangeEvent extends TabsEvent {
 }
 
 class TabClosedEvent extends TabsEvent {
-
   int key;
 
   TabClosedEvent({required this.key});

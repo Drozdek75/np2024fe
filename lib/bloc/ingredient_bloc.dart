@@ -1,12 +1,9 @@
-import 'dart:collection';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:np2026fe/models/ingredients/Ingredient.dart';
-import 'package:np2026fe/models/ingredients/IngredientType.dart';
 import 'package:np2026fe/repositories/ingredients_repository/IngredientRepository.dart';
 import 'package:np2026fe/repositories/ingredients_repository/typeRepository.dart';
-import 'package:np2026fe/services/IngredientService.dart';
 import 'package:rxdart/subjects.dart';
 
 part 'ingredient_event.dart';

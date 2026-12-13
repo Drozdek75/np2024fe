@@ -53,7 +53,7 @@ class AddNewIngredient extends IngredientEvent {
 
 class findAllIngredient extends IngredientEvent {
    
-   findAllIngredient();
+   const findAllIngredient();
 
 }
 

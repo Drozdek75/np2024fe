@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
-import 'package:meta/meta.dart';
 import 'package:np2026fe/models/tabs/tabsModel.dart';
 
 part 'tabs_event.dart';
@@ -16,28 +15,7 @@ class TabsBloc extends Bloc<TabsEvent, TabsState> {
     });
 
     on<addTab>((event, emit) async {
-      TabsModel tab = event.tab;
-
-      if (await tabExsist(tab)) {
-        //await setSelectedMassive();
-        await setSelectedByTitle(tab.title);
-
-        emit(TabChange(content: tab.content, key: tab.id, tabs: listTabs));
-      } else {
-        tab.selected = true;
-        await setSelectedMassive();
-        listTabs.add(event.tab);
-
-        //  print(event.tab.id);
-        await setTabsSelectd(event.tab.id);
-        emit(
-          TabAdded(
-            key: DateTime.now().millisecondsSinceEpoch,
-            tabs: listTabs,
-            content: event.tab.content,
-          ),
-        );
-      }
+      emit(TabAdded(tab: "tab"));
     });
 
     on<TabChangeEvent>((event, emit) {
@@ -65,13 +43,7 @@ class TabsBloc extends Bloc<TabsEvent, TabsState> {
       } else {
         print('list is empty');
         emit(TabChange(content: Text(''), key: -1, tabs: []));
-        emit(
-          TabAdded(
-            key: -1,
-            tabs: [],
-            content: Text(''),
-          ),
-        );
+      
       }
     });
   }
